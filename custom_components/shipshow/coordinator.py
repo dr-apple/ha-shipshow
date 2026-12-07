@@ -275,6 +275,18 @@ class ShipShowDataUpdateCoordinator(DataUpdateCoordinator[ShipShowData]):
                         previous_stops=previous_stops,
                     ),
                 )
+            elif stops is not None and previous is not None and previous_stops is None:
+                # The carrier reported stops for the first time (Amazon often sends
+                # only one or two values before delivery). Tell automations too.
+                self.hass.bus.async_fire(
+                    EVENT_STOPS_DECREASED,
+                    _delivery_event_data(
+                        tracking_id,
+                        tracking,
+                        stops,
+                        event_kind="stopps_bekannt",
+                    ),
+                )
 
 
 def _empty_to_none(value: Any) -> str | None:

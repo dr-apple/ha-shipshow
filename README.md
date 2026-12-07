@@ -160,7 +160,7 @@ The integration fires Home Assistant events, so a single automation covers all c
 Events:
 
 - `shipshow_lieferung_in_zustellung`: fired when a shipment goes out for delivery.
-- `shipshow_stopps_weniger`: fired when the remaining stops decrease.
+- `shipshow_stopps_weniger`: fired when the remaining stops decrease, and also when the carrier reports stops for the first time (`ereignis: stopps_bekannt`). Amazon often sends only one or two values before delivery.
 
 Event data:
 

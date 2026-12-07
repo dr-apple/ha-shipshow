@@ -162,7 +162,7 @@ Die Integration feuert Home-Assistant-Events, damit eine einzige Automation für
 Events:
 
 - `shipshow_lieferung_in_zustellung`: Wird ausgelöst, wenn eine Sendung in Zustellung geht.
-- `shipshow_stopps_weniger`: Wird ausgelöst, wenn die verbleibenden Stopps kleiner werden.
+- `shipshow_stopps_weniger`: Wird ausgelöst, wenn die verbleibenden Stopps kleiner werden – und auch, wenn der Paketdienst zum ersten Mal Stopps meldet (`ereignis: stopps_bekannt`). Amazon schickt oft nur einen oder zwei Werte vor der Zustellung.
 
 Event-Daten:
 
