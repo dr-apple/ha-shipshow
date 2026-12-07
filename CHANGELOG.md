@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Carrier tracking links (`sendungsverfolgung_url`, device link) now open in the Home Assistant language instead of always in English: DHL (dhl.de, dhl.com), Österreichische Post, and links with a locale in the path or a `loc`/`lang` parameter (DPD, UPS and others). Unsupported languages fall back to English, unknown link formats stay unchanged.
+
 ## 1.2.0
 
 - Add the option `Zugestellte Pakete behalten (Tage)` (`delivered_keep_days`, default `0` = off). With a value of 1 or more, delivered packages stay visible for that many days after they were first seen as delivered and are then removed automatically together with their device and sensors. The setting overrides `Zugestellte Pakete einschließen`.

@@ -227,6 +227,8 @@ Die öffentliche API-Dokumentation unter [shipshow.net/api](https://www.shipshow
 
 Diese Integration folgt dem öffentlichen API-Vertrag und nutzt keine internen ShipShow-Web-App-Endpunkte.
 
+Die API liefert die Sendungsverfolgungs-Links der Paketdienste auf Englisch. Die Integration schreibt sie auf die in Home Assistant eingestellte Sprache um (z. B. `dhl.de/de/...`, wenn Home Assistant auf Deutsch steht). Unterstützt: DHL (dhl.de, dhl.com), Österreichische Post sowie Links mit Sprachkennung wie `en_US` im Pfad oder im Parameter `loc`/`lang` (DPD, UPS und andere). Andere Links bleiben unverändert. Bietet ein Paketdienst die Sprache nicht an, bleibt es bei der englischen Seite.
+
 ## Fehlersuche
 
 | Problem | Lösung |

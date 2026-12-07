@@ -41,6 +41,7 @@ from .const import (
     MIN_SCAN_INTERVAL,
 )
 from .delivery import stops_field, tracking_arrival
+from .localize import localize_tracking_url
 
 LOGGER = logging.getLogger(__name__)
 
@@ -138,6 +139,10 @@ class ShipShowDataUpdateCoordinator(DataUpdateCoordinator[ShipShowData]):
                         continue
                 elif not include_delivered:
                     continue
+            if tracking.get("carrierurl"):
+                tracking["carrierurl"] = localize_tracking_url(
+                    tracking["carrierurl"], self.hass.config.language
+                )
             trackings[unique_id] = tracking
         if keep_days > 0:
             for stale in [key for key in self._delivered_since if key not in delivered_ids]:

@@ -222,6 +222,8 @@ The public API documentation at [shipshow.net/api](https://www.shipshow.net/api)
 
 This integration follows the public API contract and does not use internal ShipShow web-app endpoints.
 
+The API returns carrier tracking links in English. The integration rewrites them to the language set in Home Assistant (for example `dhl.de/de/...` when Home Assistant is set to German). Supported: DHL (dhl.de, dhl.com), Österreichische Post, and links with a locale such as `en_US` in the path or in a `loc`/`lang` parameter (DPD, UPS and others). Other links stay unchanged. If a carrier does not offer the language, the English page is used.
+
 ## Troubleshooting
 
 | Problem | Fix |
