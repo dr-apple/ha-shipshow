@@ -10,7 +10,13 @@ Custom Home Assistant integration for the documented external ShipShow API. Ever
 
 ![How it works: ShipShow app → API → Home Assistant → push](docs/images/how-it-works.svg)
 
-Version `1.0.1` is compatible with Home Assistant `2026.8` and tested against `2026.8.1`. Existing entity IDs are kept during the required device and unique-ID migration.
+Version `1.4.1` is compatible with Home Assistant `2026.8` and tested against `2026.8.1`. Existing entity IDs are kept during the required device and unique-ID migration.
+
+## Video
+
+[![Video: ShipShow in Home Assistant (YouTube)](docs/images/video.jpg)](https://youtu.be/1HiZEEAN8kA)
+
+▶ **[Watch the video on YouTube](https://youtu.be/1HiZEEAN8kA)** (German, 3 min – YouTube can auto-translate the subtitles): one device per parcel, delivery times in the calendar, push notifications when a parcel is out for delivery and Amazon's remaining stops. · [Short (38 s)](https://youtube.com/shorts/uCgbjxGXAbo)
 
 ## Features
 

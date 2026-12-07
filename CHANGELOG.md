@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- Docs: the README now links the walkthrough video on YouTube (German) and the Short. No code changes.
+
 ## 1.4.0
 
 - The event `shipshow_stopps_weniger` now also fires when a parcel out for delivery reports stops for the first time (`ereignis: stopps_bekannt`, text "… ist in Zustellung. Noch 9 Stopps."). Amazon often reports only a single value before delivery, so until now no notification was sent at all. Nothing fires for stops that are already known when Home Assistant starts.

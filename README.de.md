@@ -10,9 +10,15 @@ Benutzerdefinierte Home-Assistant-Integration für die dokumentierte externe Shi
 
 ![So funktioniert's: ShipShow-App → API → Home Assistant → Push](docs/images/how-it-works.svg)
 
-Version `1.0.1` ist mit Home Assistant `2026.8` kompatibel und gegen `2026.8.1`
+Version `1.4.1` ist mit Home Assistant `2026.8` kompatibel und gegen `2026.8.1`
 getestet. Bestehende Entity-IDs werden bei der erforderlichen Geräte- und
 Unique-ID-Migration beibehalten.
+
+## Video
+
+[![Video: ShipShow in Home Assistant (YouTube)](docs/images/video.jpg)](https://youtu.be/1HiZEEAN8kA)
+
+▶ **[Video auf YouTube ansehen](https://youtu.be/1HiZEEAN8kA)** (3 Min.): Jedes Paket ein eigenes Gerät, Liefertermine im Kalender, Push bei „In Zustellung“ und bei Amazon die verbleibenden Stopps. · [Short (38 s)](https://youtube.com/shorts/uCgbjxGXAbo)
 
 ## Funktionen
 
