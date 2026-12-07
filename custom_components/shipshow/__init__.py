@@ -9,7 +9,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import ShipShowClient
+from .api import ShipShowClient, api_key_unique_id
 from .const import CONF_API_BASE_URL, DEFAULT_API_BASE_URL, DOMAIN, PLATFORMS
 from .coordinator import ShipShowDataUpdateCoordinator
 
@@ -32,6 +32,20 @@ async def async_setup_entry(hass: HomeAssistant, entry: ShipShowConfigEntry) -> 
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     _async_register_services(hass)
+    return True
+
+
+async def async_migrate_entry(hass: HomeAssistant, entry: ShipShowConfigEntry) -> bool:
+    """Migrate old config entries."""
+    if entry.version > 1:
+        return False
+    if entry.minor_version < 2:
+        # 1.2: the unique ID was the plain API key; replace it with a hash.
+        hass.config_entries.async_update_entry(
+            entry,
+            unique_id=api_key_unique_id(entry.data[CONF_API_KEY]),
+            minor_version=2,
+        )
     return True
 
 

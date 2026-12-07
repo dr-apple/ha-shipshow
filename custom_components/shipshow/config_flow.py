@@ -9,7 +9,13 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_API_KEY
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import ShipShowAuthError, ShipShowClient, ShipShowError, ShipShowQuery
+from .api import (
+    ShipShowAuthError,
+    ShipShowClient,
+    ShipShowError,
+    ShipShowQuery,
+    api_key_unique_id,
+)
 from .const import (
     CONF_API_BASE_URL,
     CONF_CATEGORY_ID,
@@ -41,6 +47,7 @@ class ShipShowConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a ShipShow config flow."""
 
     VERSION = 1
+    MINOR_VERSION = 2
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
@@ -58,7 +65,7 @@ class ShipShowConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             except ShipShowError:
                 errors["base"] = "cannot_connect"
             else:
-                await self.async_set_unique_id(api_key)
+                await self.async_set_unique_id(api_key_unique_id(api_key))
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
                     title="ShipShow",

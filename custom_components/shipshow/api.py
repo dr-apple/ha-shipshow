@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+
 from asyncio import timeout as asyncio_timeout
 from dataclasses import dataclass, field
 from typing import Any
@@ -157,3 +159,8 @@ class ShipShowClient:
             has_more_data=has_more_data,
             raw=raw,
         )
+
+
+def api_key_unique_id(api_key: str) -> str:
+    """Return a config entry unique ID that does not reveal the API key."""
+    return hashlib.sha256(api_key.strip().encode()).hexdigest()[:32]

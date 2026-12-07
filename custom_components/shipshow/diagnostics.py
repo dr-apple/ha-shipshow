@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any
 
 from homeassistant.core import HomeAssistant
 
 from . import ShipShowConfigEntry
 
-TO_REDACT = {"api_key", "apikey"}
+TO_REDACT = {"api_key", "apikey", "unique_id"}
 
 
 async def async_get_config_entry_diagnostics(
@@ -33,7 +34,7 @@ async def async_get_config_entry_diagnostics(
 
 def _redact(value: Any) -> Any:
     """Redact secrets recursively."""
-    if isinstance(value, dict):
+    if isinstance(value, Mapping):
         return {
             key: "**REDACTED**" if key in TO_REDACT else _redact(item)
             for key, item in value.items()

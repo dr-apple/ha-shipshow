@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+
+- Security: the downloaded diagnostics no longer contain the API key. The redaction did not reach the config entry data, so the key was shown in plain text.
+- Security: the config entry no longer uses the API key as its unique ID. Existing entries are migrated to a hash of the key on the first start; entities, devices and options stay as they are.
+- If you attached a diagnostics file to a public issue before, create a new API key in the ShipShow app.
+
 ## 1.3.0
 
 - Carrier tracking links (`sendungsverfolgung_url`, device link) now open in the Home Assistant language instead of always in English: DHL (dhl.de, dhl.com), Österreichische Post, and links with a locale in the path or a `loc`/`lang` parameter (DPD, UPS and others). Unsupported languages fall back to English, unknown link formats stay unchanged.
