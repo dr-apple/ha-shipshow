@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2
+
+- Maintenance: fix the lint and formatting errors that made the test workflow fail since 1.3.0. No functional changes.
+
 ## 1.4.1
 
 - Docs: the README now links the walkthrough video on YouTube (German) and the Short. No code changes.

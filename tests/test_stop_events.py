@@ -44,7 +44,9 @@ async def _run(hass: HomeAssistant, values: list[int | None]) -> list:
     return events
 
 
-async def test_first_stops_fire_event(hass: HomeAssistant, enable_custom_integrations: None) -> None:
+async def test_first_stops_fire_event(
+    hass: HomeAssistant, enable_custom_integrations: None
+) -> None:
     events = await _run(hass, [None, 9, None])
     assert len(events) == 1
     assert events[0].data["ereignis"] == "stopps_bekannt"
@@ -52,12 +54,20 @@ async def test_first_stops_fire_event(hass: HomeAssistant, enable_custom_integra
     assert "Noch 9 Stopps" in events[0].data["benachrichtigung"]
 
 
-async def test_decreasing_stops_fire_event(hass: HomeAssistant, enable_custom_integrations: None) -> None:
+async def test_decreasing_stops_fire_event(
+    hass: HomeAssistant, enable_custom_integrations: None
+) -> None:
     events = await _run(hass, [None, 9, 7, 7, 3])
-    assert [e.data["ereignis"] for e in events] == ["stopps_bekannt", "stopps_weniger", "stopps_weniger"]
+    assert [e.data["ereignis"] for e in events] == [
+        "stopps_bekannt",
+        "stopps_weniger",
+        "stopps_weniger",
+    ]
     assert events[-1].data["vorherige_stopps"] == 7
 
 
-async def test_stops_at_startup_do_not_fire(hass: HomeAssistant, enable_custom_integrations: None) -> None:
+async def test_stops_at_startup_do_not_fire(
+    hass: HomeAssistant, enable_custom_integrations: None
+) -> None:
     events = await _run(hass, [9])
     assert events == []

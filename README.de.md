@@ -10,7 +10,7 @@ Benutzerdefinierte Home-Assistant-Integration für die dokumentierte externe Shi
 
 ![So funktioniert's: ShipShow-App → API → Home Assistant → Push](docs/images/how-it-works.svg)
 
-Version `1.4.1` ist mit Home Assistant `2026.8` kompatibel und gegen `2026.8.1`
+Version `1.4.2` ist mit Home Assistant `2026.8` kompatibel und gegen `2026.8.1`
 getestet. Bestehende Entity-IDs werden bei der erforderlichen Geräte- und
 Unique-ID-Migration beibehalten.
 

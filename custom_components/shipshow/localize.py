@@ -97,7 +97,7 @@ def _dhl_com(path: str, lang: str) -> str:
         return path
     country = match.group(1)
     target = lang if lang in _DHL_COM_LANGUAGES.get(country, set()) else "en"
-    return f"/{country}-{target}{path[match.end():]}"
+    return f"/{country}-{target}{path[match.end() :]}"
 
 
 def localize_tracking_url(url: str | None, language: str | None) -> str | None:

@@ -10,7 +10,7 @@ Custom Home Assistant integration for the documented external ShipShow API. Ever
 
 ![How it works: ShipShow app → API → Home Assistant → push](docs/images/how-it-works.svg)
 
-Version `1.4.1` is compatible with Home Assistant `2026.8` and tested against `2026.8.1`. Existing entity IDs are kept during the required device and unique-ID migration.
+Version `1.4.2` is compatible with Home Assistant `2026.8` and tested against `2026.8.1`. Existing entity IDs are kept during the required device and unique-ID migration.
 
 ## Video
 
